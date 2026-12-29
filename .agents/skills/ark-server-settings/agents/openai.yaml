@@ -1,0 +1,4 @@
+interface:
+  display_name: "ARK Server Settings"
+  short_description: "Compare local server settings with Blueprint defaults"
+  default_prompt: "Use $ark-server-settings to check if a game rule is configurable on the local ARK server."

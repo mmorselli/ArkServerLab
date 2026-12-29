@@ -1,0 +1,4 @@
+interface:
+  display_name: "ARK Blueprint Analysis"
+  short_description: "Trace game rules and probabilities in ASA Blueprints"
+  default_prompt: "Use $ark-blueprints to verify a game mechanic in the local server Blueprints."

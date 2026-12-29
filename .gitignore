@@ -1,0 +1,11 @@
+/steamcmd/
+/arkserver/
+/target/
+/bin/*.exe
+/reports/
+*.ini
+*.ucas
+*.utoc
+*.pak
+*.uasset
+*.umap
