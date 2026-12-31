@@ -5,7 +5,15 @@ description: Analyze ARK Survival Ascended mechanics in the original WindowsServ
 
 # Investigate a game mechanic
 
-Run PowerShell from the ArkServerLab root, three levels above this directory. Set `$lab = '.\bin\arklab.exe'`. For a fresh installation follow [INSTALL.md](../../../INSTALL.md). If only the binary is missing, run `cargo build --release --locked` and set `$lab = '.\target\release\arklab.exe'`. The project keeps the server in `.\arkserver`. To select another installation, set `$env:ARK_SERVER_DIR` for the session or pass `--server`. Treat all game files as read-only inputs.
+Run PowerShell from the ArkServerLab root, three levels above this directory. Set `$lab = '.\bin\arklab.exe'`. For a fresh installation follow [INSTALL.md](../../../INSTALL.md). If only the binary is missing, run `cargo build --release --locked` and set `$lab = '.\target\release\arklab.exe'`.
+
+## Before every analysis
+
+Run `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\update-server.ps1` once per investigation, even when using both skills. It [checks the public Steam build](../../../README.md#check-the-server-build) and updates `.\arkserver` only when behind. Wait for verification to succeed and record the build ID. Never start the server. Keep game files read-only from here on.
+
+The script honors `$env:ARK_SERVER_DIR`. If using `--server` with the reader, pass the same path as `-Server` to the script. It only reports build IDs for other installations. Label those comparisons with the actual builds.
+
+After an update, run `& $lab compare .\reports\baseline.json` if available, then `& $lab check` with the relevant package names. Preserve previous reports and revisit instructions whose package hashes changed. For the first baseline, see the [README](../../../README.md#compare-game-updates).
 
 ## Trace the evidence
 
@@ -19,5 +27,3 @@ Run PowerShell from the ArkServerLab root, three levels above this directory. Se
 ## Report reproducible findings
 
 Cite the package, class, function, VM label and value. Include the `blake3` field from `--json` when useful. Distinguish direct evidence, inference and in-game observations. Describe pseudocode as a reconstruction of compiled bytecode. Check `issues`, `undecoded` and the exit code. With partial coverage, missing references are inconclusive.
-
-After a game update, run `& $lab compare .\reports\baseline.json` if a baseline exists, then run `& $lab check` with the relevant package names. Preserve previous reports. When a hash changes, compare the relevant instructions again. See the [README](../../../README.md#compare-game-updates) for the first baseline.

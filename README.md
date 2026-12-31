@@ -36,6 +36,21 @@ Open the project root in Codex or another agent that can read [AGENTS.md](AGENTS
 - [`$ark-blueprints`](.agents/skills/ark-blueprints/SKILL.md) traces functions, inheritance, probabilities, events and conditions. Try “Use $ark-blueprints to check whether a Gacha rerolls its resources when it reaches adulthood. Show the conditions and callers.”
 - [`$ark-server-settings`](.agents/skills/ark-server-settings/SKILL.md) compares local INI keys with Blueprint defaults and runtime reads. Try “Use $ark-server-settings to find which settings affect how long Elemental Island stays open.”
 
+### Check the server build
+
+Before each investigation, the skills run this command once from the project root, even if the question needs both skills. Keep the server stopped. If you installed the reader manually, [create the first baseline](#compare-game-updates) before updating.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\update-server.ps1
+if ($LASTEXITCODE -ne 0) { throw 'Server build verification failed.' }
+```
+
+[update-server.ps1](update-server.ps1) reads `buildid` from `arkserver\steamapps\appmanifest_2430930.acf` and queries the `public` branch of dedicated server app `2430930` through SteamCMD with anonymous login. This step requires network access. Add `-CheckOnly` to print both IDs without updating ARK.
+
+When the local build is older, the script runs `app_update 2430930` in `.\arkserver` and verifies the installed build against Steam. After an update, [compare the previous baseline](#compare-game-updates) and check the packages you need. If verification fails, resolve the error before analyzing files. The reader itself stays read-only.
+
+Automatic updates apply only to `.\arkserver`. The script respects `ARK_SERVER_DIR` and accepts `-Server` for the reader's `--server` path. For any other installation, it reports the local and public build IDs and leaves that copy untouched.
+
 ## Use PowerShell
 
 Run commands from the ArkServerLab root.
